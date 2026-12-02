@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elektrotechnik Stoll | Elektrofachbetrieb in Laupheim und Umgebung</title>
+<meta name="description" content="Elektrotechnik Stoll – Ihr kompetenter Ansprechpartner für Laupheim und Umgebung in Sachen Industrieservice, E-Mobilität, Beleuchtung, Elektroinstallationen, Netzwerktechnik und der Prüfung elektrischer Betriebsmittel.">
+<style>
+  :root{
+    --dark:#2f2e2e;
+    --darker:#1f1e1e;
+    --ink:#1b1c1e;
+    --soft:#585d66;
+    --bg:#ffffff;
+    --alt:#f3f3f4;
+    --line:#e1e2e5;
+    --accent:#e02424;
+    --accent-dark:#b81818;
+    --radius:14px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;scroll-padding-top:72px}
+  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%;display:block}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+
+  /* Header */
+  header{position:sticky;top:0;z-index:30;background:var(--dark)}
+  .nav{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px}
+  .logo img{height:21px;width:auto}
+  nav ul{display:flex;gap:26px;list-style:none}
+  nav a{color:#e6e6e6;font-size:.95rem}
+  nav a:hover{color:#fff}
+  .call{background:var(--accent);color:#fff;font-weight:700;padding:9px 16px;border-radius:999px;font-size:.92rem;white-space:nowrap}
+  .call:hover{background:var(--accent-dark)}
+  @media(max-width:820px){nav ul{display:none}}
+  @media(max-width:420px){.logo img{height:16px}.call{padding:8px 12px;font-size:.85rem}}
+
+  /* Hero */
+  .hero{background:linear-gradient(135deg,#2f2e2e 0%,#3b3a3a 100%);color:#fff;padding:80px 0 88px;position:relative;overflow:hidden}
+  .hero::after{content:"";position:absolute;right:-140px;top:-140px;width:440px;height:440px;border-radius:50%;background:radial-gradient(circle,rgba(224,36,36,.3),transparent 70%)}
+  .eyebrow{color:#ff6b6b;font-weight:600;letter-spacing:.12em;text-transform:uppercase;font-size:.8rem;margin-bottom:14px}
+  .hero h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.12;max-width:16em;margin-bottom:18px}
+  .hero p{color:#d0d0d0;max-width:34em;font-size:1.08rem;margin-bottom:30px}
+  .btns{display:flex;gap:12px;flex-wrap:wrap}
+  .btn{display:inline-block;padding:14px 24px;border-radius:999px;font-weight:700;font-size:1rem;border:0;cursor:pointer;font-family:inherit}
+  .btn.primary{background:var(--accent);color:#fff}
+  .btn.primary:hover{background:var(--accent-dark)}
+  .btn.ghost{border:1.5px solid rgba(255,255,255,.4);color:#fff}
+  .btn.ghost:hover{border-color:#fff}
+
+  section{padding:76px 0}
+  section.alt{background:var(--alt)}
+  .head{max-width:38em;margin-bottom:36px}
+  .head h2{font-size:clamp(1.6rem,3.4vw,2.2rem);line-height:1.2;margin-bottom:10px}
+  .head p{color:var(--soft)}
+
+  /* Flip cards */
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;max-width:880px;margin:0 auto}
+  @media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:560px){.grid{grid-template-columns:1fr}}
+  .flip{perspective:1200px;aspect-ratio:1/1;cursor:pointer;outline:none}
+  .flip-inner{position:relative;width:100%;height:100%;transition:transform .6s cubic-bezier(.4,.2,.2,1);transform-style:preserve-3d}
+  .flip:hover .flip-inner,
+  .flip:focus-visible .flip-inner,
+  .flip.flipped .flip-inner{transform:rotateY(180deg)}
+  .face{position:absolute;inset:0;border-radius:var(--radius);overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+  .front img{width:100%;height:100%;object-fit:cover}
+  .front .label{position:absolute;left:0;right:0;bottom:0;padding:34px 18px 16px;color:#fff;font-weight:700;font-size:1.15rem;background:linear-gradient(transparent,rgba(0,0,0,.72))}
+  .back{transform:rotateY(180deg);background:var(--dark);color:#fff;display:flex;flex-direction:column;justify-content:center;padding:28px;border:2px solid var(--accent)}
+  .back h3{font-size:1.2rem;margin-bottom:10px;color:#fff}
+  .back p{color:#d8d8d8;font-size:.96rem}
+  .back .more{margin-top:16px;color:#ff8a8a;font-weight:600;font-size:.9rem}
+  .hint{margin-top:14px;color:var(--soft);font-size:.88rem}
+
+  /* About */
+  .about{display:grid;grid-template-columns:1.2fr 1fr;gap:44px;align-items:center}
+  @media(max-width:820px){.about{grid-template-columns:1fr}}
+  .about p{color:var(--soft);margin-bottom:14px}
+  .about .photo img{width:100%;border-radius:var(--radius);box-shadow:0 14px 34px rgba(0,0,0,.12)}
+  .facts{list-style:none;margin-top:18px;display:grid;gap:8px}
+  .facts li{display:flex;gap:10px;align-items:flex-start;color:var(--ink)}
+  .facts li::before{content:"";flex:0 0 10px;height:10px;margin-top:9px;border-radius:50%;background:var(--accent)}
+  .facts a{color:var(--accent);font-weight:600}
+
+  /* Contact */
+  .contact{background:var(--dark);color:#fff}
+  .contact .head p{color:#bdbdbd}
+  .cgrid{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+  @media(max-width:820px){.cgrid{grid-template-columns:1fr}}
+  form{display:grid;gap:14px}
+  label{font-size:.88rem;color:#d8d8d8;display:block;margin-bottom:4px}
+  input,textarea{width:100%;padding:13px 14px;border-radius:10px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.07);color:#fff;font:inherit}
+  input::placeholder,textarea::placeholder{color:#9a9a9a}
+  input:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:1px}
+  textarea{min-height:130px;resize:vertical}
+  .consent{display:flex;gap:10px;align-items:flex-start;font-size:.85rem;color:#cfcfcf}
+  .consent input{width:auto;margin-top:4px}
+  .consent a{text-decoration:underline}
+  .direct{margin-top:18px;display:grid;gap:6px;color:#e6e6e6}
+  .direct a{color:#ff8a8a;font-weight:600}
+  .map{border-radius:var(--radius);overflow:hidden;min-height:340px;height:100%;border:1px solid rgba(255,255,255,.15)}
+  .map iframe{width:100%;height:100%;min-height:340px;border:0;display:block}
+
+  footer{background:var(--darker);color:#a7a7a7;font-size:.9rem;padding:24px 0}
+  footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+  footer a:hover{color:#fff}
+  footer .links{display:flex;gap:20px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#start" aria-label="Elektrotechnik Stoll – Start">
+      <img src="https://static.wixstatic.com/media/a1a0c3_3bc8de13853944ed8466ef4bc400b121~mv2.png/v1/fill/w_590,h_42,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/Elektrotechnik%2520Stoll%2520Logo_edited.png" alt="Elektrotechnik Stoll" width="295" height="21">
+    </a>
+    <nav aria-label="Hauptnavigation">
+      <ul>
+        <li><a href="#start">Start</a></li>
+        <li><a href="#leistungen">Leistungen</a></li>
+        <li><a href="#firmenprofil">Firmenprofil</a></li>
+        <li><a href="#kontakt">Kontakt</a></li>
+      </ul>
+    </nav>
+    <a class="call" href="tel:+4915783055816">01578 3055816</a>
+  </div>
+</header>
+
+<main>
+
+  <div class="hero" id="start">
+    <div class="wrap">
+      <div class="eyebrow">Laupheim und Umgebung</div>
+      <h1>Ihr kompetenter Ansprechpartner für Elektrotechnik.</h1>
+      <p>Industrieservice, E-Mobilität, Beleuchtung, Elektroinstallationen, Netzwerktechnik und die Prüfung elektrischer Betriebsmittel.</p>
+      <div class="btns">
+        <a class="btn primary" href="tel:+4915783055816">Jetzt anrufen</a>
+        <a class="btn ghost" href="#leistungen">Unsere Leistungen</a>
+      </div>
+    </div>
+  </div>
+
+  <section id="leistungen">
+    <div class="wrap">
+      <div class="head" style="margin-left:auto;margin-right:auto;text-align:center">
+        <h2>Unsere Leistungen</h2>
+      </div>
+
+      <div class="grid">
+
+        <div class="flip" tabindex="0" role="button" aria-label="E-Mobilität – Details anzeigen">
+          <div class="flip-inner">
+            <div class="face front">
+              <img src="https://static.wixstatic.com/media/a1a0c3_cb4a9ee50fc24933aa4defb5db3b74a9~mv2.png/v1/fill/w_500,h_500,al_c,q_85,enc_avif,quality_auto/a1a0c3_cb4a9ee50fc24933aa4defb5db3b74a9~mv2.png" alt="E-Mobilität" loading="lazy">
+                          </div>
+            <div class="face back">
+              <h3>E-Mobilität</h3>
+              <p>Ladelösungen für Elektrofahrzeuge zu Hause und im Betrieb: Beratung, Installation und Inbetriebnahme.</p>
+              <a class="more" href="#kontakt">Anfrage stellen →</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="flip" tabindex="0" role="button" aria-label="Beleuchtung – Details anzeigen">
+          <div class="flip-inner">
+            <div class="face front">
+              <img src="https://static.wixstatic.com/media/a1a0c3_35dbb478d01f4934913b70abe694d2fa~mv2.png/v1/fill/w_500,h_500,al_c,q_85,enc_avif,quality_auto/a1a0c3_35dbb478d01f4934913b70abe694d2fa~mv2.png" alt="Beleuchtung" loading="lazy">
+                          </div>
+            <div class="face back">
+              <h3>Beleuchtung</h3>
+              <p>Beleuchtungslösungen für Innen- und Außenbereiche, in Wohnräumen ebenso wie in Betrieben.</p>
+              <a class="more" href="#kontakt">Anfrage stellen →</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="flip" tabindex="0" role="button" aria-label="Industrieservice – Details anzeigen">
+          <div class="flip-inner">
+            <div class="face front">
+              <img src="https://static.wixstatic.com/media/a1a0c3_1ede4edfcc3241a1bc4c596c8d13ed29~mv2.png/v1/fill/w_500,h_500,al_c,q_85,enc_avif,quality_auto/a1a0c3_1ede4edfcc3241a1bc4c596c8d13ed29~mv2.png" alt="Industrieservice" loading="lazy">
+                          </div>
+            <div class="face back">
+              <h3>Industrieservice</h3>
+              <p>Service und Instandhaltung elektrischer Anlagen im industriellen Umfeld.</p>
+              <a class="more" href="#kontakt">Anfrage stellen →</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="flip" tabindex="0" role="button" aria-label="Prüfung elektrischer Anlagen – Details anzeigen">
+          <div class="flip-inner">
+            <div class="face front">
+              <img src="https://static.wixstatic.com/media/a1a0c3_0139199981c549bea74c9245b8dfe10c~mv2.png/v1/fill/w_500,h_500,al_c,q_85,enc_avif,quality_auto/a1a0c3_0139199981c549bea74c9245b8dfe10c~mv2.png" alt="Prüfung elektrischer Anlagen" loading="lazy">
+                          </div>
+            <div class="face back">
+              <h3>Prüfung elektrischer Anlagen</h3>
+              <p>Prüfung elektrischer Anlagen und Betriebsmittel für einen sicheren Betrieb.</p>
+              <a class="more" href="#kontakt">Anfrage stellen →</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="flip" tabindex="0" role="button" aria-label="Elektroinstallation – Details anzeigen">
+          <div class="flip-inner">
+            <div class="face front">
+              <img src="https://static.wixstatic.com/media/a1a0c3_23a19c6d314c4bbdaae40114f2f4db0e~mv2.png/v1/fill/w_500,h_500,al_c,q_85,enc_avif,quality_auto/a1a0c3_23a19c6d314c4bbdaae40114f2f4db0e~mv2.png" alt="Elektroinstallation" loading="lazy">
+                          </div>
+            <div class="face back">
+              <h3>Elektroinstallation</h3>
+              <p>Elektroinstallationen in Neubau und Bestand: Installation, Erweiterung und Modernisierung der Elektrik.</p>
+              <a class="more" href="#kontakt">Anfrage stellen →</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="flip" tabindex="0" role="button" aria-label="Netzwerktechnik – Details anzeigen">
+          <div class="flip-inner">
+            <div class="face front">
+              <img src="https://static.wixstatic.com/media/a1a0c3_8163e34bc128401c9529d7b9e7cf2c17~mv2.png/v1/fill/w_500,h_500,al_c,q_85,enc_avif,quality_auto/a1a0c3_8163e34bc128401c9529d7b9e7cf2c17~mv2.png" alt="Netzwerktechnik" loading="lazy">
+                          </div>
+            <div class="face back">
+              <h3>Netzwerktechnik</h3>
+              <p>Netzwerke und Datenverkabelung für Büro und Betrieb.</p>
+              <a class="more" href="#kontakt">Anfrage stellen →</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="firmenprofil" class="alt">
+    <div class="wrap about">
+      <div>
+        <div class="head" style="margin-bottom:18px">
+          <h2>Firmenprofil</h2>
+        </div>
+        <p>Elektrotechnik Stoll ist Ihr kompetenter Ansprechpartner für Laupheim und Umgebung in Sachen Industrieservice, E-Mobilität, Beleuchtung, Elektroinstallationen, Netzwerktechnik und der Prüfung elektrischer Betriebsmittel.</p>
+        <p>Melden Sie sich gerne telefonisch, per E-Mail oder über das Kontaktformular bei mir. Ich berate Sie sehr gerne!</p>
+        <ul class="facts">
+          <li>Telefon: <a href="tel:+4915783055816">01578 3055816</a></li>
+          <li>E-Mail: <a href="mailto:elektrotechnik-stoll@t-online.de">elektrotechnik-stoll@t-online.de</a></li>
+        </ul>
+      </div>
+      <div class="photo">
+        <img src="https://static.wixstatic.com/media/a1a0c3_0c5dfd49eceb4a7f9a4d6310d0a42c9a~mv2.jpg/v1/fill/w_790,h_564,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/IMG_3690_JPG.jpg" alt="Elektrotechnik Stoll" loading="lazy">
+      </div>
+    </div>
+  </section>
+
+  <section id="kontakt" class="contact">
+    <div class="wrap">
+      <div class="head">
+        <h2>Kontakt</h2>
+        <p>Schreiben Sie mir kurz, worum es geht. Ich melde mich bei Ihnen.</p>
+      </div>
+      <div class="cgrid">
+        <div>
+          <form id="cform" novalidate>
+            <div>
+              <label for="name">Name</label>
+              <input id="name" name="name" type="text" autocomplete="name" placeholder="Ihr Name" required>
+            </div>
+            <div>
+              <label for="mail">E-Mail</label>
+              <input id="mail" name="mail" type="email" autocomplete="email" placeholder="ihre@email.de" required>
+            </div>
+            <div>
+              <label for="tel">Telefon (optional)</label>
+              <input id="tel" name="tel" type="tel" autocomplete="tel" placeholder="Für Rückruf">
+            </div>
+            <div>
+              <label for="msg">Nachricht</label>
+              <textarea id="msg" name="msg" placeholder="Wie kann ich Ihnen helfen?" required></textarea>
+            </div>
+            <label class="consent" for="ok">
+              <input id="ok" type="checkbox" required>
+              <span>Ich habe die <a href="#" id="dslink">Datenschutzerklärung</a> gelesen und bin mit der Verarbeitung meiner Angaben zur Bearbeitung meiner Anfrage einverstanden.</span>
+            </label>
+            <button class="btn primary" type="submit">Nachricht senden</button>
+            <p id="fmsg" style="font-size:.88rem;color:#ffb3b3;min-height:1.2em" role="status"></p>
+          </form>
+          <div class="direct">
+            <div>Telefon: <a href="tel:+4915783055816">01578 3055816</a></div>
+            <div>E-Mail: <a href="mailto:elektrotechnik-stoll@t-online.de">elektrotechnik-stoll@t-online.de</a></div>
+          </div>
+        </div>
+        <div class="map">
+          <iframe title="Standort Elektrotechnik Stoll auf Google Maps" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+            src="https://www.google.com/maps?q=Elektrotechnik+Stoll+Laupheim&output=embed"></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>© Elektrotechnik Stoll</div>
+    <div class="links">
+      <a href="#">Impressum</a>
+      <a href="#">Datenschutzerklärung</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Flip-Karten: Tippen/Klicken schaltet um (für Touch-Geräte)
+  document.querySelectorAll('.flip').forEach(function (card) {
+    card.addEventListener('click', function (e) {
+      if (e.target.closest('a')) return;
+      card.classList.toggle('flipped');
+    });
+    card.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        card.classList.toggle('flipped');
+      }
+    });
+  });
+
+  // Kontaktformular: öffnet das E-Mail-Programm mit vorausgefüllter Nachricht
+  // (Demo ohne Server. Für den echten Betrieb durch Formularversand ersetzen.)
+  document.getElementById('cform').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var f = e.target, msg = document.getElementById('fmsg');
+    if (!f.name.value.trim() || !f.mail.value.trim() || !f.msg.value.trim()) {
+      msg.textContent = 'Bitte Name, E-Mail und Nachricht ausfüllen.'; return;
+    }
+    if (!document.getElementById('ok').checked) {
+      msg.textContent = 'Bitte stimmen Sie der Datenschutzerklärung zu.'; return;
+    }
+    var body = 'Name: ' + f.name.value + '\nE-Mail: ' + f.mail.value +
+               '\nTelefon: ' + (f.tel.value || '-') + '\n\n' + f.msg.value;
+    window.location.href = 'mailto:elektrotechnik-stoll@t-online.de?subject=' +
+      encodeURIComponent('Anfrage über die Webseite') + '&body=' + encodeURIComponent(body);
+    msg.textContent = '';
+  });
+</script>
+</body>
+</html>

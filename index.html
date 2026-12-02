@@ -61,7 +61,7 @@
   .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;max-width:880px;margin:0 auto}
   @media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}}
   @media(max-width:560px){.grid{grid-template-columns:1fr}}
-  .flip{perspective:1200px;aspect-ratio:1/1;cursor:pointer;outline:none}
+  .flip{perspective:1200px;aspect-ratio:1/1;cursor:pointer;outline:none;-webkit-tap-highlight-color:transparent}
   .flip-inner{position:relative;width:100%;height:100%;transition:transform .6s cubic-bezier(.4,.2,.2,1);transform-style:preserve-3d}
   .face{position:absolute;inset:0;border-radius:var(--radius);overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden}
   .front img{width:100%;height:100%;object-fit:cover}
@@ -69,7 +69,7 @@
   .back{transform:rotateY(180deg);background:var(--dark);color:#fff;display:flex;flex-direction:column;justify-content:center;padding:28px;border:2px solid var(--accent)}
   .back h3{font-size:1.2rem;margin-bottom:10px;color:#fff}
   .back p{color:#d8d8d8;font-size:.96rem}
-  .back .more{display:inline-block;margin-top:10px;padding:12px 0;color:#ff8a8a;font-weight:600;font-size:.95rem;position:relative;z-index:2}
+  .back .more{display:inline-block;align-self:flex-start;margin-top:10px;padding:12px 0;color:#ff8a8a;font-weight:600;font-size:.95rem;position:relative;z-index:2}
 
   /* Flip-Zustand + Touch-Fix: nur die sichtbare Seite nimmt Taps an */
   .back{pointer-events:none}
@@ -378,12 +378,36 @@
 
 <script>
   // Flip-Karten: Tippen/Klicken schaltet um (für Touch-Geräte)
+  // Touch-Fix: Auf Smartphones trifft der Tap bei gedrehten 3D-Karten oft nicht den Link.
+  // Daher prüfen wir die Tap-Position und springen bei Treffer auf "Anfrage stellen" direkt zum Formular.
+  function goToContact(card) {
+    card.classList.remove('flipped');
+    var target = document.getElementById('kontakt');
+    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    if (history.replaceState) history.replaceState(null, '', '#kontakt');
+  }
+
   document.querySelectorAll('.flip').forEach(function (card) {
     card.addEventListener('click', function (e) {
-      if (e.target.closest('a')) return;
+      if (card.classList.contains('flipped')) {
+        var link = card.querySelector('.more');
+        var hitLink = !!e.target.closest('a');
+        if (!hitLink && link) {
+          var r = link.getBoundingClientRect();
+          var pad = 10;
+          hitLink = e.clientX >= r.left - pad && e.clientX <= r.right + pad &&
+                    e.clientY >= r.top - pad && e.clientY <= r.bottom + pad;
+        }
+        if (hitLink) {
+          e.preventDefault();
+          goToContact(card);
+          return;
+        }
+      }
       card.classList.toggle('flipped');
     });
     card.addEventListener('keydown', function (e) {
+      if (e.target !== card) return;
       if (e.key === 'Enter' || e.key === ' ') {
         e.preventDefault();
         card.classList.toggle('flipped');
